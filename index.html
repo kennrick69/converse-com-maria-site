@@ -3,546 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Converse com Maria - Sua Companheira de Oração</title>
-    <meta name="description" content="Converse com Maria, a Mãe de Jesus. App católico com terço guiado, velas virtuais, meditações e muito mais. Baixe grátis!">
+    <title>Converse com Maria - Mãe de Jesus Cristo</title>
+    <meta name="description" content="Converse com Maria, a Mãe de Jesus. App católico com terço guiado, velas virtuais e meditações. Baixe grátis no Google Play!">
     <meta name="keywords" content="católico, oração, maria, terço, rosário, app religioso, meditação católica">
-    
+
     <!-- Open Graph -->
-    <meta property="og:title" content="Converse com Maria - App Católico de Oração">
-    <meta property="og:description" content="Sua companheira espiritual. Converse com Maria, reze o terço guiado, acenda velas virtuais.">
+    <meta property="og:title" content="Converse com Maria - Mãe de Jesus Cristo">
+    <meta property="og:description" content="Um espaço de oração, paz e acolhimento espiritual. Baixe grátis.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kennrick69.github.io/converse-com-maria">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
-    
+    <meta property="og:url" content="https://www.conversecommaria.com.br">
+    <meta property="og:image" content="https://www.conversecommaria.com.br/arte-maria.jpg">
+
+    <!-- Canônica: o espelho no GitHub Pages não deve competir com o domínio real no Google -->
+    <link rel="canonical" href="https://www.conversecommaria.com.br/">
+
+    <!-- JOs 2026-06-06: favicon leve em SVG (antes era a arte de 2MB) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M14%203h4v9h9v4h-9v13h-4V16H5v-4h9z%27%20fill%3D%27%23ffd700%27/%3E%3C/svg%3E">
+    <!-- JOs 2026-06-06: cor da barra do navegador combina com o fundo (evita flash branco) -->
+    <meta name="theme-color" content="#0a1712">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            background: #0a1712;
+            width: 100%;
         }
-        
-        :root {
-            --primary: #1a0a2e;
-            --secondary: #2d1b4e;
-            --gold: #ffd700;
-            --gold-dark: #daa520;
-            --text: #ffffff;
-            --text-muted: rgba(255,255,255,0.7);
-        }
-        
         body {
-            font-family: 'Crimson Text', Georgia, serif;
-            background: linear-gradient(180deg, var(--primary) 0%, #0a0612 100%);
-            color: var(--text);
-            line-height: 1.6;
-        }
-        
-        .font-cursive {
-            font-family: 'Great Vibes', cursive;
-        }
-        
-        /* Hero Section */
-        .hero {
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
+            justify-content: center;   /* centraliza na horizontal */
+            align-items: center;       /* e na vertical */
         }
-        
-        .hero::before {
+
+        .page {
+            position: relative;
+            line-height: 0;
+            background: #0a1712; /* JOs 2026-06-06: enquanto a arte carrega (ou se falhar), mostra o verde escuro — nunca o box branco de imagem quebrada */
+        }
+        /* Camada de partículas douradas subindo */
+        #fx {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .page > img {
+            display: block;
+            width: auto;
+            height: auto;
+            background: #0a1712; /* idem: fundo escuro sob a arte, sem branco */
+            max-width: min(480px, 100vw);  /* largura tipo celular no desktop, full no mobile */
+            max-height: 94vh;              /* nunca passa da altura da tela (sem clipar/cortar) */
+        }
+
+        /* Hotspot clicável sobre o botão "Google Play" da arte (% da imagem → responsivo) */
+        .btn-gplay {
+            position: absolute;
+            left: 21.4%;
+            top: 61.2%;
+            width: 56.9%;
+            height: 6.4%;
+            border-radius: 14px;
+            cursor: pointer;
+            overflow: hidden;                 /* recorta o brilho dentro do botão */
+            z-index: 3;                        /* acima das partículas */
+            -webkit-tap-highlight-color: transparent;
+            animation: gpPulse 2.6s ease-in-out infinite;
+        }
+        /* Brilho "aguadinho" varrendo o botão (efeito de clicável) */
+        .btn-gplay::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at center, rgba(255,215,0,0.1) 0%, transparent 70%);
+            top: -20%;
+            left: -75%;
+            width: 45%;
+            height: 140%;
+            background: linear-gradient(100deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.55) 50%,
+                rgba(255,255,255,0) 100%);
+            transform: skewX(-18deg);
+            animation: gpShine 3.4s ease-in-out infinite;
             pointer-events: none;
         }
-        
-        .hero-icon {
-            font-size: 5rem;
-            margin-bottom: 1rem;
-            animation: float 3s ease-in-out infinite;
+        .btn-gplay:hover,
+        .btn-gplay:focus {
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 26px 6px rgba(255, 215, 0, 0.55);
+            outline: none;
         }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        .btn-gplay:active { background: rgba(255, 255, 255, 0.10); }
+
+        @keyframes gpPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.0); }
+            50%      { box-shadow: 0 0 22px 4px rgba(255, 215, 0, 0.40); }
         }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        @keyframes gpShine {
+            0%        { left: -75%; }
+            55%, 100% { left: 130%; }
         }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--text-muted);
-            margin-bottom: 2rem;
+
+        /* Hotspot do App Store — "em breve" (mostra aviso, não baixa) */
+        .btn-appstore {
+            position: absolute;
+            left: 21.4%;
+            top: 69.55%;
+            width: 56.9%;
+            height: 6.4%;
+            border-radius: 14px;
+            cursor: pointer;
+            z-index: 3;
+            -webkit-tap-highlight-color: transparent;
         }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 2rem;
-            color: var(--text-muted);
+        .btn-appstore:hover { background: rgba(255, 255, 255, 0.04); }
+
+        /* Toast "Em breve" */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 28, 22, 0.96);
+            color: #f5e8c8;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 15px;
+            line-height: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 50;
         }
-        
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-            color: #000;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 700;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(255,215,0,0.3);
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 30px rgba(255,215,0,0.5);
-        }
-        
-        .download-badge {
-            margin-top: 1.5rem;
-        }
-        
-        .download-badge img {
-            height: 60px;
-        }
-        
-        /* Features Section */
-        .features {
-            padding: 5rem 2rem;
-            background: var(--secondary);
-        }
-        
-        .features h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: var(--gold);
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .feature-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255,255,255,0.1);
-            border-color: var(--gold);
-        }
-        
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .feature-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
-        }
-        
-        .feature-card p {
-            color: var(--text-muted);
-        }
-        
-        /* Premium Section */
-        .premium {
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-        
-        .premium h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--gold);
-        }
-        
-        .premium .subtitle {
-            color: var(--text-muted);
-            margin-bottom: 3rem;
-            font-size: 1.2rem;
-        }
-        
-        .pricing-cards {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .pricing-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 24px;
-            padding: 2rem;
-            width: 300px;
-            border: 2px solid rgba(255,255,255,0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .pricing-card.featured {
-            border-color: var(--gold);
-            transform: scale(1.05);
-            background: linear-gradient(180deg, rgba(255,215,0,0.1) 0%, transparent 100%);
-        }
-        
-        .pricing-card .badge {
-            background: var(--gold);
-            color: #000;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 1rem;
-        }
-        
-        .pricing-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .pricing-card .price {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-        
-        .pricing-card .price span {
-            font-size: 1rem;
-            color: var(--text-muted);
-        }
-        
-        .pricing-card .original-price {
-            text-decoration: line-through;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-        }
-        
-        .pricing-card ul {
-            list-style: none;
-            margin: 1.5rem 0;
-            text-align: left;
-        }
-        
-        .pricing-card li {
-            padding: 0.5rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .pricing-card li::before {
-            content: '✓';
-            color: var(--gold);
-            font-weight: bold;
-        }
-        
-        /* Testimonials */
-        .testimonials {
-            padding: 5rem 2rem;
-            background: var(--secondary);
-        }
-        
-        .testimonials h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: var(--gold);
-        }
-        
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .testimonial-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 2rem;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .testimonial-card .stars {
-            color: var(--gold);
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-        }
-        
-        .testimonial-card p {
-            font-style: italic;
-            margin-bottom: 1rem;
-            color: var(--text-muted);
-        }
-        
-        .testimonial-card .author {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .testimonial-card .author span:first-child {
-            font-size: 2rem;
-        }
-        
-        .testimonial-card .author-info {
-            text-align: left;
-        }
-        
-        .testimonial-card .author-name {
-            font-weight: 600;
-        }
-        
-        .testimonial-card .author-location {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        
-        /* Footer */
-        footer {
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        footer .logo {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        footer p {
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-        
-        footer a {
-            color: var(--gold);
-            text-decoration: none;
-        }
-        
-        footer a:hover {
-            text-decoration: underline;
-        }
-        
-        .contact-info {
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-            
-            .pricing-card.featured {
-                transform: scale(1);
-            }
-            
-            .features h2,
-            .premium h2,
-            .testimonials h2 {
-                font-size: 2rem;
-            }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-gplay { animation: none; }
+            .btn-gplay::before { animation: none; display: none; }
         }
     </style>
 </head>
 <body>
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-icon">🙏</div>
-        <h1 class="font-cursive">Converse com Maria</h1>
-        <p class="subtitle">Sua companheira espiritual</p>
-        <p>
-            Encontre paz, conforto e orientação espiritual conversando com Maria, 
-            a Mãe de Jesus. Reze o terço guiado, acenda velas por suas intenções 
-            e fortaleça sua fé todos os dias.
-        </p>
-        <a href="https://play.google.com/store/apps/details?id=com.conversemaria.app" class="cta-button">
-            <span>📱</span>
-            <span>Baixar Grátis</span>
-        </a>
-        <div class="download-badge">
-            <a href="https://play.google.com/store/apps/details?id=com.conversemaria.app">
-                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play">
-            </a>
-        </div>
-    </section>
-    
-    <!-- Features Section -->
-    <section class="features">
-        <h2>✨ Funcionalidades</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">💬</div>
-                <h3>Converse com Maria</h3>
-                <p>Compartilhe suas preocupações, peça conselhos e receba palavras de conforto maternal.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📿</div>
-                <h3>Terço Guiado</h3>
-                <p>Reze o Santo Terço com Maria te guiando através dos mistérios com áudio suave.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🕯️</div>
-                <h3>Velas Virtuais</h3>
-                <p>Acenda velas por suas intenções especiais e una-se a milhares de fiéis em oração.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔊</div>
-                <h3>Áudio das Respostas</h3>
-                <p>Ouça a voz suave de Maria respondendo suas mensagens com carinho maternal.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📅</div>
-                <h3>Calendário Mariano</h3>
-                <p>Acompanhe festas marianas, novenas e datas especiais da Igreja Católica.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🏆</div>
-                <h3>27 Conquistas</h3>
-                <p>Ganhe conquistas especiais conforme avança em sua jornada de fé e oração.</p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Premium Section -->
-    <section class="premium">
-        <h2>👑 Maria Premium</h2>
-        <p class="subtitle">Aprofunde sua experiência espiritual</p>
-        
-        <div class="pricing-cards">
-            <div class="pricing-card">
-                <h3>Mensal</h3>
-                <p class="original-price">R$ 29,90</p>
-                <p class="price">R$ 19,90<span>/mês</span></p>
-                <ul>
-                    <li>Conversas ilimitadas</li>
-                    <li>Áudio em todas respostas</li>
-                    <li>Terço completo (4 mistérios)</li>
-                    <li>7 tipos de velas especiais</li>
-                    <li>Sem anúncios</li>
-                </ul>
-            </div>
-            
-            <div class="pricing-card featured">
-                <span class="badge">🏅 MAIS POPULAR</span>
-                <h3>Anual</h3>
-                <p class="original-price">R$ 239,90</p>
-                <p class="price">R$ 119,90<span>/ano</span></p>
-                <ul>
-                    <li>Tudo do plano mensal</li>
-                    <li>Economia de R$ 119</li>
-                    <li>Medalha benta grátis 🏅</li>
-                    <li>Novenas guiadas</li>
-                    <li>Meditações exclusivas</li>
-                    <li>Suporte prioritário 24h</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <h2>💬 O que dizem nossos fiéis</h2>
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"O app mudou minha vida de oração. Agora consigo rezar o terço todos os dias com Maria me guiando. Sinto uma paz que não tinha antes."</p>
-                <div class="author">
-                    <span>👩🏻</span>
-                    <div class="author-info">
-                        <div class="author-name">Maria Fernanda</div>
-                        <div class="author-location">São Paulo, SP</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"Estava passando por um momento muito difícil. As conversas com Maria me trouxeram conforto quando mais precisei. Recomendo de coração!"</p>
-                <div class="author">
-                    <span>👩🏼</span>
-                    <div class="author-info">
-                        <div class="author-name">Ana Beatriz</div>
-                        <div class="author-location">Curitiba, PR</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="testimonial-card">
-                <div class="stars">⭐⭐⭐⭐⭐</div>
-                <p>"As meditações para dormir são maravilhosas e as velas especiais me ajudam a focar nas minhas intenções. Vale cada centavo do Premium!"</p>
-                <div class="author">
-                    <span>👨🏽</span>
-                    <div class="author-info">
-                        <div class="author-name">João Carlos</div>
-                        <div class="author-location">Belo Horizonte, MG</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="logo">🙏 <span class="font-cursive">Converse com Maria</span></div>
-        <p>Sua companheira espiritual no caminho da fé</p>
-        <p>© 2025 Converse com Maria. Todos os direitos reservados.</p>
-        
-        <div class="contact-info">
-            <p><strong>Suporte:</strong></p>
-            <p>📧 <a href="mailto:kennrick@gmail.com">kennrick@gmail.com</a></p>
-            <p>📱 +55 47 98859-7989</p>
-        </div>
-    </footer>
+    <main class="page">
+        <img src="arte-maria.jpg" width="941" height="1672" decoding="async" fetchpriority="high" alt="Converse com Maria - Mãe de Jesus Cristo. Encontre paz e conforto espiritual através das Sagradas Escrituras.">
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <a class="btn-gplay"
+           href="https://play.google.com/store/apps/details?id=com.conversemaria.app&pcampaignid=web_share"
+           aria-label="Baixar no Google Play"
+           rel="noopener"></a>
+        <a class="btn-appstore" href="#" role="button" aria-label="App Store — em breve"></a>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Em breve na App Store</div>
+
+    <script>
+        // App Store "em breve"
+        (function () {
+            var btn = document.querySelector('.btn-appstore');
+            var toast = document.getElementById('toast');
+            var timer;
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                toast.classList.add('show');
+                clearTimeout(timer);
+                timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+            });
+        })();
+
+        // Partículas douradas subindo (canvas leve)
+        (function () {
+            if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var c = document.getElementById('fx');
+            if (!c || !c.getContext) return;
+            var ctx = c.getContext('2d');
+            var W = 0, H = 0, parts = [], t = 0, ceilY = 0, fadePx = 0;
+
+            // sprite de brilho dourado (desenhado uma vez)
+            var spr = document.createElement('canvas');
+            spr.width = spr.height = 32;
+            var sc = spr.getContext('2d');
+            var g = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+            g.addColorStop(0.0, 'rgba(255,244,200,1)');
+            g.addColorStop(0.35, 'rgba(255,214,92,0.85)');
+            g.addColorStop(1.0, 'rgba(255,196,60,0)');
+            sc.fillStyle = g;
+            sc.beginPath(); sc.arc(16, 16, 16, 0, Math.PI * 2); sc.fill();
+
+            function rnd(a, b) { return a + Math.random() * (b - a); }
+            function mk(init) {
+                return {
+                    x: rnd(0, W),
+                    y: init ? rnd(ceilY, H) : H + rnd(2, 30),
+                    r: rnd(0.5, 1.3),
+                    vy: rnd(0.10, 0.32),
+                    sway: rnd(5, 13),
+                    ph: rnd(0, 6.28),
+                    dr: rnd(0.008, 0.02),
+                    base: rnd(0.06, 0.2),
+                    tw: rnd(0.6, 1.6)
+                };
+            }
+            function resize() {
+                var r = c.getBoundingClientRect();
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                c.width = Math.max(1, Math.round(r.width * dpr));
+                c.height = Math.max(1, Math.round(r.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                W = r.width; H = r.height;
+                ceilY = H * 0.46;    // fagulhas não sobem acima disso (não cobrem a Maria)
+                fadePx = H * 0.10;   // somem suavemente ao se aproximar do teto
+                var n = Math.max(28, Math.min(80, Math.round(W * H / 8000)));
+                parts = [];
+                for (var i = 0; i < n; i++) parts.push(mk(true));
+            }
+            function frame() {
+                t += 0.016;
+                ctx.clearRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter';
+                for (var i = 0; i < parts.length; i++) {
+                    var p = parts[i];
+                    p.y -= p.vy; p.ph += p.dr;
+                    if (p.y < ceilY) { parts[i] = mk(false); continue; }   // não passa da Maria
+                    var x = p.x + Math.sin(p.ph) * p.sway;
+                    var edge = (p.y - ceilY) / fadePx; if (edge > 1) edge = 1;  // fade perto do teto
+                    var a = p.base * (0.55 + 0.45 * Math.sin(t * p.tw + p.ph)) * edge;
+                    var s = p.r * 5;
+                    ctx.globalAlpha = a < 0 ? 0 : a;
+                    ctx.drawImage(spr, x - s / 2, p.y - s / 2, s, s);
+                }
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                requestAnimationFrame(frame);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            requestAnimationFrame(frame);
+        })();
+    </script>
 </body>
 </html>

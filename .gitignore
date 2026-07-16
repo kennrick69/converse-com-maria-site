@@ -1,0 +1,7 @@
+# Lixo do Windows
+Thumbs.db
+desktop.ini
+
+# Pacotes/artes fonte que não vão pro site publicado
+*.zip
+arte-maria.png
